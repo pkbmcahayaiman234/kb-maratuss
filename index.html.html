@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB Maratussholekha - TEST</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{display:flex;background:#eef1f5;min-height:100vh}
+.sidebar{width:260px;background:#1e3a5f;color:white;padding:20px 0;position:fixed;height:100vh;overflow-y:auto}
+.logo{text-align:center;padding:0 15px 20px;border-bottom:1px solid #2c4f7a}
+.logo h2{font-size:18px;margin-top:8px}
+.logo p{font-size:12px;opacity:.8;margin-top:4px}
+.menu{margin-top:15px}
+.menu button{width:100%;text-align:left;background:none;border:none;color:white;padding:12px 20px;cursor:pointer;font-size:14px}
+.menu button:hover,.menu button.active{background:#2c5a8a;border-left:4px solid #f5b301}
+.content{margin-left:260px;flex:1;padding:20px}
+.topbar{background:white;padding:15px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:white;padding:18px;border-radius:10px;border-top:4px solid #1e3a5f}
+.card h1{font-size:32px;color:#1e3a5f}
+.panel{background:white;padding:20px;border-radius:10px;margin-bottom:20px}
+.panel h3{margin-bottom:15px;color:#1e3a5f}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#1e3a5f;color:white;padding:10px;text-align:left}
+td{padding:9px;border-bottom:1px solid #eee}
+input,select,textarea{padding:9px;border:1px solid #ddd;border-radius:6px;width:100%;margin-bottom:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:#1e3a5f;color:white;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn-gold{background:#f5b301;color:#1e3a5f}.btn-green{background:#27ae60}.btn-red{background:#e74c3c}.btn-small{padding:5px 10px;font-size:12px}
+.hidden{display:none}
+.badge{background:#e8f5e9;color:#27ae60;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.sidebar{width:100%;position:relative;height:auto}.content{margin-left:0}.cards{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo"><div style="font-size:40px">🏫</div><h2>KB MARATUSSHOLEKHA</h2><p>Kec.Cibitung<br>Tahun Ajaran 2025/2026</p></div>
+  <div class="menu">
+    <button class="active" onclick="show('dashboard',this)">📊 Beranda</button>
+    <button onclick="show('siswa',this)">👶 Peserta Didik</button>
+    <button onclick="show('guru',this)">👩‍🏫 Pendidik</button>
+    <button onclick="show('rombel',this)">🏠 Rombel</button>
+    <button onclick="show('absen',this)">✅ Kehadiran</button>
+    <button onclick="show('nilai',this)">📝 Penilaian</button>
+    <button onclick="show('keuangan',this)">💰 Keuangan</button>
+    <button onclick="show('surat',this)">🖨️ Cetak</button>
+  </div>
+</div>
+<div class="content">
+  <div class="topbar"><div><b>Selamat Datang, Arianto Irfan</b><br><small id="tanggal"></small></div><div><span class="badge">● LOCALHOST - TEST OK</span> <button class="btn btn-gold" onclick="window.print()">🖨️ Print</button></div></div>
+
+  <div id="dashboard" class="page">
+    <div class="cards">
+      <div class="card"><small>Peserta Didik</small><h1 id="cSiswa">0</h1><span>Kelompok A & B</span></div>
+      <div class="card"><small>Pendidik</small><h1 id="cGuru">0</h1><span>Guru + Operator</span></div>
+      <div class="card"><small>Rombel</small><h1>3</h1><span>A1, A2, B1</span></div>
+      <div class="card"><small>Kehadiran</small><h1 id="cHadir">0%</h1><span>Hari Ini</span></div>
+    </div>
+    <div class="panel"><h3>👶 Peserta Didik Terbaru</h3><div id="recentSiswa">Belum ada data</div></div>
+    <div class="panel"><h3>✅ Tes Fungsi</h3><p>Klik menu kiri. Topbar harus TETAP muncul. Kalau topbar hilang, berarti masih bug.</p><button class="btn btn-green" onclick="alert('Tombol berfungsi! Aplikasi jalan.')">Tes Tombol</button></div>
+  </div>
+
+  <div id="siswa" class="page hidden">
+    <div class="panel"><h3>👶 Tambah Peserta Didik</h3>
+      <div class="form-grid">
+        <input id="s_nama" placeholder="Nama Lengkap Anak">
+        <input id="s_nik" placeholder="NIK Anak">
+        <select id="s_jk"><option>Laki-laki</option><option>Perempuan</option></select>
+        <input id="s_tgl" type="date">
+        <input id="s_ortu" placeholder="Nama Orang Tua">
+        <input id="s_hp" placeholder="No HP Ortu">
+        <select id="s_kelas"><option>Kelompok A1 (3-4 Th)</option><option>Kelompok A2 (4-5 Th)</option><option>Kelompok B1 (5-6 Th)</option></select>
+        <input id="s_alamat" placeholder="Alamat">
+      </div>
+      <button class="btn" onclick="tambahSiswa()">+ Simpan</button>
+      <button class="btn btn-gold" onclick="exportCSV()">⬇ Export Excel (CSV)</button>
+      <button class="btn btn-green" onclick="isiContoh()">Isi Contoh (Tes)</button>
+    </div>
+    <div class="panel"><h3>📋 Daftar</h3><input id="cariSiswa" placeholder="🔍 Cari nama..." onkeyup="render()"><table><thead><tr><th>No</th><th>Nama</th><th>L/P</th><th>Tgl Lahir</th><th>Ortu</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tblSiswa"></tbody></table></div>
+  </div>
+
+  <div id="guru" class="page hidden">
+    <div class="panel"><h3>👩‍🏫 Tambah Pendidik</h3><div class="form-grid"><input id="g_nama" placeholder="Nama"><input id="g_nik" placeholder="NUPTK / NIK"><select id="g_jabatan"><option>Guru Kelas</option><option>Kepala KB</option><option>Operator</option><option>Tendik</option></select><input id="g_hp" placeholder="No HP"></div><button class="btn" onclick="tambahGuru()">+ Simpan</button></div>
+    <div class="panel"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>NUPTK</th><th>HP</th><th>Aksi</th></tr></thead><tbody id="tblGuru"></tbody></table></div>
+  </div>
+
+  <div id="rombel" class="page hidden"><div class="panel"><h3>🏠 Rombel</h3><table><thead><tr><th>Rombel</th><th>Jumlah</th><th>Ruang</th></tr></thead><tbody><tr><td>A1</td><td id="rA1">0</td><td>Ruang 1</td></tr><tr><td>A2</td><td id="rA2">0</td><td>Ruang 2</td></tr><tr><td>B1</td><td id="rB1">0</td><td>Ruang 3</td></tr></tbody></table></div></div>
+
+  <div id="absen" class="page hidden"><div class="panel"><h3>✅ Kehadiran</h3><div id="absenList"></div><br><button class="btn btn-green" onclick="simpanAbsen()">Simpan Kehadiran</button><p id="absenInfo"></p></div></div>
+
+  <div id="nilai" class="page hidden"><div class="panel"><h3>📝 Penilaian</h3><select id="n_siswa"></select><select id="n_aspek"><option>Moral & Agama</option><option>Motorik</option><option>Bahasa</option><option>Sosial Emosional</option><option>Kognitif</option><option>Seni</option></select><select id="n_nilai"><option>BB - Belum Berkembang</option><option>MB - Mulai Berkembang</option><option>BSH - Sesuai Harapan</option><option>BSB - Sangat Baik</option></select><textarea id="n_catatan" placeholder="Catatan..."></textarea><button class="btn" onclick="tambahNilai()">Simpan Penilaian</button><div id="listNilai" style="margin-top:15px"></div></div></div>
+
+  <div id="keuangan" class="page hidden"><div class="panel"><h3>💰 Keuangan BOP</h3><div class="form-grid"><input id="k_tgl" type="date"><select id="k_jenis"><option>Pemasukan - BOP PAUD</option><option>Pemasukan - SPP</option><option>Pengeluaran - ATK</option><option>Pengeluaran - Snack</option><option>Pengeluaran - Honor Guru</option></select><input id="k_nominal" type="number" placeholder="Nominal Rp"><input id="k_ket" placeholder="Keterangan"></div><button class="btn btn-green" onclick="tambahKeu()">+ Tambah</button><h3 style="margin-top:15px">Saldo: <span id="saldo">Rp 0</span></h3><table><thead><tr><th>Tgl</th><th>Jenis</th><th>Ket</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody id="tblKeu"></tbody></table><p style="font-size:12px;color:#888">* Catatan internal. Laporan resmi tetap di ARKAS.</p></div></div>
+
+  <div id="surat" class="page hidden"><div class="panel"><h3>🖨️ Cetak</h3><div class="flex"><button class="btn" onclick="cetak('Surat Keterangan Aktif Belajar')">Surat Aktif Belajar</button><button class="btn btn-gold" onclick="cetak('Daftar Hadir')">Daftar Hadir</button><button class="btn btn-red" onclick="if(confirm('Hapus semua data?')){localStorage.clear();location.reload()}">Reset Data</button></div><div id="hasilSurat" style="margin-top:20px;border:1px dashed #ccc;padding:20px"></div></div></div>
+
+</div>
+<script>
+let siswa=JSON.parse(localStorage.getItem('kb_siswa')||'[]');
+let guru=JSON.parse(localStorage.getItem('kb_guru')||'[]');
+let keu=JSON.parse(localStorage.getItem('kb_keu')||'[]');
+let nilai=JSON.parse(localStorage.getItem('kb_nilai')||'[]');
+document.getElementById('tanggal').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function show(id,btn){document.querySelectorAll('.page').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+function save(){localStorage.setItem('kb_siswa',JSON.stringify(siswa));localStorage.setItem('kb_guru',JSON.stringify(guru));localStorage.setItem('kb_keu',JSON.stringify(keu));localStorage.setItem('kb_nilai',JSON.stringify(nilai))}
+function tambahSiswa(){let n=document.getElementById('s_nama').value;if(!n)return alert('Isi nama dulu');siswa.push({nama:n,nik:document.getElementById('s_nik').value,jk:document.getElementById('s_jk').value,tgl:document.getElementById('s_tgl').value,ortu:document.getElementById('s_ortu').value,hp:document.getElementById('s_hp').value,kelas:document.getElementById('s_kelas').value,alamat:document.getElementById('s_alamat').value});save();render();alert('Berhasil disimpan!')}
+function isiContoh(){siswa.push({nama:'Aisyah Putri',nik:'320101',jk:'Perempuan',tgl:'2021-05-10',ortu:'Bpk. Ahmad',hp:'0812xxxx',kelas:'Kelompok A1 (3-4 Th)',alamat:'Cibitung'});siswa.push({nama:'Muhammad Rizki',nik:'320102',jk:'Laki-laki',tgl:'2020-08-12',ortu:'Ibu Siti',hp:'0813xxxx',kelas:'Kelompok B1 (5-6 Th)',alamat:'Cibitung'});guru.push({nama:'Ibu Tutor Contoh',nik:'123',jab:'Guru Kelas',hp:'0812'});save();render();alert('Data contoh berhasil ditambah! Cek Dashboard & Rombel')}
+function tambahGuru(){let n=document.getElementById('g_nama').value;if(!n)return alert('Isi nama');guru.push({nama:n,nik:document.getElementById('g_nik').value,jab:document.getElementById('g_jabatan').value,hp:document.getElementById('g_hp').value});save();render()}
+function tambahKeu(){let nom=parseInt(document.getElementById('k_nominal').value||0);keu.push({tgl:document.getElementById('k_tgl').value,jenis:document.getElementById('k_jenis').value,nom:nom,ket:document.getElementById('k_ket').value});save();render()}
+function tambahNilai(){let s=document.getElementById('n_siswa').value;if(!s)return alert('Belum ada siswa');nilai.push({siswa:s,aspek:document.getElementById('n_aspek').value,nilai:document.getElementById('n_nilai').value,cat:document.getElementById('n_catatan').value});save();render();alert('Tersimpan')}
+function simpanAbsen(){let c=document.querySelectorAll('.absenCheck:checked').length;document.getElementById('absenInfo').innerHTML='Tersimpan: '+c+' hadir dari '+siswa.length+' anak';document.getElementById('cHadir').innerText=(siswa.length?Math.round(c/siswa.length*100):0)+'%'}
+function hapusSiswa(i){if(confirm('Hapus?')){siswa.splice(i,1);save();render()}}
+function hapusGuru(i){guru.splice(i,1);save();render()}
+function hapusKeu(i){keu.splice(i,1);save();render()}
+function cetak(jenis){document.getElementById('hasilSurat').innerHTML='<h2 style="text-align:center">KB MARATUSSHOLEKHA</h2><p style="text-align:center">PKBM Cahaya Iman - Cibitung</p><hr><h3 style="text-align:center">'+jenis+'</h3><p>Total Siswa: '+siswa.length+' | Total Guru: '+guru.length+'</p><br><p style="text-align:right">Cibitung, '+new Date().toLocaleDateString('id-ID')+'<br><br><br><b>Kepala KB</b></p>';window.print()}
+function exportCSV(){let csv='Nama,JK,Tgl Lahir,Ortu,Kelas\n';siswa.forEach(s=>{csv+=s.nama+','+s.jk+','+s.tgl+','+s.ortu+','+s.kelas+'\n'});let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='siswa-kb-maratuss.csv';a.click()}
+function render(){
+ document.getElementById('cSiswa').innerText=siswa.length;document.getElementById('cGuru').innerText=guru.length;
+ let q=(document.getElementById('cariSiswa')?.value||'').toLowerCase();
+ document.getElementById('tblSiswa').innerHTML='';
+ siswa.filter(s=>s.nama.toLowerCase().includes(q)).forEach((s,i)=>{document.getElementById('tblSiswa').innerHTML+='<tr><td>'+(i+1)+'</td><td><b>'+s.nama+'</b></td><td>'+s.jk+'</td><td>'+s.tgl+'</td><td>'+s.ortu+'</td><td>'+s.kelas+'</td><td><button class="btn btn-red btn-small" onclick="hapusSiswa('+i+')">Hapus</button></td></tr>'});
+ document.getElementById('tblGuru').innerHTML=guru.map((g,i)=>'<tr><td>'+g.nama+'</td><td>'+g.jab+'</td><td>'+g.nik+'</td><td>'+g.hp+'</td><td><button class="btn btn-red btn-small" onclick="hapusGuru('+i+')">Hapus</button></td></tr>').join('');
+ document.getElementById('rA1').innerText=siswa.filter(s=>s.kelas.includes('A1')).length;document.getElementById('rA2').innerText=siswa.filter(s=>s.kelas.includes('A2')).length;document.getElementById('rB1').innerText=siswa.filter(s=>s.kelas.includes('B1')).length;
+ document.getElementById('recentSiswa').innerHTML=siswa.slice(-5).reverse().map(s=>'<p>👶 <b>'+s.nama+'</b> - '+s.kelas+'</p>').join('')||'Belum ada data';
+ document.getElementById('absenList').innerHTML=siswa.map(s=>'<label style="display:block;padding:8px;background:#f8f9fa;margin-bottom:5px;border-radius:6px"><input type="checkbox" class="absenCheck" checked> '+s.nama+' - '+s.kelas+'</label>').join('')||'Belum ada siswa';
+ document.getElementById('n_siswa').innerHTML=siswa.map(s=>'<option>'+s.nama+'</option>').join('');
+ document.getElementById('listNilai').innerHTML=nilai.map(n=>'<div style="padding:8px;background:#f8f9fa;margin-bottom:5px;border-radius:6px"><b>'+n.siswa+'</b> - '+n.aspek+' : '+n.nilai+'<br><small>'+n.cat+'</small></div>').join('');
+ let saldo=0;document.getElementById('tblKeu').innerHTML=keu.map((k,i)=>{let m=k.jenis.includes('Pemasukan');saldo+=m?k.nom:-k.nom;return '<tr><td>'+k.tgl+'</td><td>'+k.jenis+'</td><td>'+k.ket+'</td><td>'+(m?'+ ':'- ')+'Rp '+k.nom.toLocaleString('id-ID')+'</td><td><button class="btn btn-red btn-small" onclick="hapusKeu('+i+')">Hapus</button></td></tr>'}).join('');document.getElementById('saldo').innerText='Rp '+saldo.toLocaleString('id-ID');
+}
+render();
+</script>
+</body>
+</html>
